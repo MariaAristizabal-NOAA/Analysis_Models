@@ -1,0 +1,19 @@
+# yaml configure file
+stormModel: HFSA
+Stormid: 17e
+Basin: ep
+Experiments: ['HFSA','HA22','HA23','HFXA']
+Exp_colors: ['darkviolet','orange','green','cyan']
+Exp_markers: ['p','o','*','s']
+stormDomain: parent
+Data_prod: ['ARGO']
+ymdh: '2026092100'
+fhhhs: [f000,f024,f048,f072,f096,f120]
+COMmodels: ['/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HFSA_oper/','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HA22/','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HA23/','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HFXA/']
+COMobs: ['/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/Data/Argo_floats/2026/']
+Fileobs: ['argo_floats_Hurr_Polo17E_2026_qc.nc']
+cartopyDataDir: /scratch3/NCEPDEV/hwrf/noscrub/local/cartopy/
+xlim: [-120,-95]
+ylim: [0,25]
+folder_myutils: '/home/Maria.Aristizabal/Maria_Utils/'
+abdeck_folder: '/scratch3/NCEPDEV/hwrf/noscrub/input/abdeck/'

@@ -1,0 +1,24 @@
+# yaml configure file
+#
+stormModel: HFSA
+stormName: POLO
+stormID: 17E
+stormBasin: E
+stormDomain: parent
+ymdh: '2026092100'
+COMhafs: ['/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HFSA_oper/2026092100/17e','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HA22/2026092100/17e','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HA23/2026092100/17e','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HFXA/2026092100/17e']
+best_track_file: /scratch4/HFIP/hwrfv3/noscrub/input/abdeck/btk/bep172026.dat 
+
+  #stormModel: HFSA
+  #stormName: ISAIAS
+  #stormID: 09L
+  #stormBasin: AL
+  #stormDomain: parent
+  #ymdh: '2026100818'
+  #COMhafs: ['/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HFSA_oper/2026100818/09l','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HA22/2026100818/09l','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HA23/2026100818/09l','/scratch3/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/HFXA/2026100818/09l']
+  #best_track_file: /scratch4/HFIP/hwrfv3/noscrub/input/abdeck/btk/bal092026.dat 
+  #
+exp_labels: ['HFSA','HA22','HA23','HFXA']
+exp_colors: ['darkviolet','orange','green','cyan']
+
+
