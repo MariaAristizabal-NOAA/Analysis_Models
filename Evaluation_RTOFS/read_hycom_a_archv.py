@@ -7,11 +7,11 @@ hycom_depth = '/gpfs/f6/drsa-hurr1/world-shared/noscrub/Maria.Aristizabal/RTOFS_
 #afile = 'archv_inc_mom6'
 afile = '/gpfs/f6/drsa-hurr1/world-shared/noscrub/Maria.Aristizabal/arafs-input/COMrtofsv2.5/rtofs.20260103/rtofs_glo.t00z.n00.archv'
 
-#var_name = 'temp'
-#klayer = '1'
+var_name = 'temp'
+klayer = '1'
 #klayer = '30'
-var_name = 'surflx'
-klayer = '0'
+#var_name = 'surflx'
+#klayer = '0'
 
 #%%
 import numpy as np

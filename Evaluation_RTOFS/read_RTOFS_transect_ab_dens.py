@@ -1,20 +1,25 @@
 #%% User input
-cycle = '20230907'
+cycle = '20260923'
 
 # folder ab files HYCOM
-scratch_folder = '/scratch1/NCEPDEV/hwrf/noscrub/Maria.Aristizabal/'
-rtofs_folder = scratch_folder + 'RTOFS_2023/20230907/'
-
-#rtofs_folder_par3 = scratch_folder + 'RTOFS_DA/parallel3/' + 'rtofs.' + cycle + '_ab/'
-#rtofs_folder_run4 = scratch_folder + 'RTOFS_DA/rtofs_run4/' + 'rtofs.' + cycle + '/'
+scratch_folder = '/gpfs/f6/drsa-hurr1/world-shared/noscrub/Maria.Aristizabal/'
+rtofs_folder = scratch_folder + 'arafs-input/COMrtofsv2.5/rtofs.'+cycle
 
 # RTOFS grid file name
-rtofs_grid_depth_folder = scratch_folder + 'RTOFS_fix/GRID_DEPTH_global/'
-rtofs_grid_file = rtofs_grid_depth_folder + 'regional.grid'
-rtofs_depth_file = rtofs_grid_depth_folder + 'regional.depth'
+rtofs_grid_depth_folder = scratch_folder + 'RTOFS_fix/Global/'
+rtofs_grid_file = rtofs_grid_depth_folder + 'rtofs_glo.navy_0.08.regional.grid'
+rtofs_depth_file = rtofs_grid_depth_folder + 'depth_GLBb0.08_09m11'
 
-lon_lim = [-55,-55]
-lat_lim = [15,25]
+folder_utils4hycom= '/ncrc/home1/Maria.Aristizabal/Hyun-Sook_Utils/'
+folder_myutils= '/ncrc/home1/Maria.Aristizabal/Maria_Utils/'
+
+# RTOFS grid file name
+#rtofs_grid_depth_folder = scratch_folder + 'RTOFS_fix/GRID_DEPTH_global/'
+#rtofs_grid_file = rtofs_grid_depth_folder + 'regional.grid'
+#rtofs_depth_file = rtofs_grid_depth_folder + 'regional.depth'
+
+lon_lim = [-102,-102]
+lat_lim = [10,18]
 
 
 ##################################################################################
@@ -122,9 +127,6 @@ import os
 import glob
 import sys
 
-folder_utils4hycom= '/home/Maria.Aristizabal/Repos/NCEP_scripts/'
-folder_myutils= '/home/Maria.Aristizabal/Utils/'
-
 sys.path.append(folder_utils4hycom)
 from utils4HYCOM import readBinz, readgrids, readdepth, readVar
 
@@ -170,7 +172,7 @@ oklon = okloni
 
 # reference rtofs file
 #n0 = 4
-n0 = -1
+n0 = 6
 afile = artofs_files[n0]
 bfile = afile[:-1] + 'b'
 

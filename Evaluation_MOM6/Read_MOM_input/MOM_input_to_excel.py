@@ -1,5 +1,6 @@
 # User input
-MOM_input_file = '/work/noaa/hurricane/save/maristiz/MOM6-NOAA-EMC-Aug9_2024/ocean_only/NHC_with_MOM_input_from_HAFS/OUTPUT/MOM_parameter_doc.all'
+MOM_input_file = '/gpfs/f6/drsa-hurr1/world-shared/save/Maria.Aristizabal/MOM6-examples_May2_2025/ocean_only/AR_domain_HYCOM_cut_out_with_MOM_input_from_HAFS/OUTPUT/MOM_parameter_doc.all_CEFI_NWA12.COBALT'
+xfile_name = 'MOM_parameter_doc.all_CEFI_NWA12.COBALT.xlsx'
 
 from pandas import DataFrame
 import openpyxl
@@ -37,6 +38,6 @@ for l,line in enumerate(mom_input.split('\n')[2:]):
 
 df = DataFrame({'Flag Name': flag_name, 'Flag Value': flag_value, 'Flag Explanation':flag_explanation})
 
-df.to_excel('MOM_input_all_ePBL_OM4.xlsx', sheet_name='sheet1', index=False)
+df.to_excel(xfile_name, sheet_name='sheet1', index=False)
 
 

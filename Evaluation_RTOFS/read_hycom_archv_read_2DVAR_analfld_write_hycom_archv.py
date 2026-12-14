@@ -4,7 +4,7 @@ cycle = '20240115'
 # folder ab files HYCOM
 scratch_folder = '/work/noaa/hwrf/noscrub/maristiz/'
 #artofs_file = scratch_folder + 'RTOFS/rtofs.20240402/rtofs_glo.t00z.n00.archv.test.a'
-read_hycom_archv_read_2DVAR_analfld_write_hycom_archv.pyartofs_file = scratch_folder + 'RTOFS/rtofs.20240115/rtofs_glo.t00z.f06.archv.test2.a'
+artofs_file = scratch_folder + 'RTOFS/rtofs.20240115/rtofs_glo.t00z.f06.archv.test2.a'
 
 # RTOFS grid file name
 rtofs_grid_depth_folder = scratch_folder + 'RTOFS_fix/GRID_DEPTH_global/'

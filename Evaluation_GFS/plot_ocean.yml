@@ -1,0 +1,3 @@
+# yaml configure file
+filegfs: /gpfs/f6/drsa-hurr1/world-shared/noscrub/Maria.Aristizabal/GFSv17/gfs.20260923/12/model/ocean/history/gfs.t12z.6hr_avg.f018.nc
+cartopyDataDir: /gpfs/f6/drsa-hurr1/world-shared/noscrub/local/share/cartopy

@@ -195,41 +195,95 @@ spline_upper_env = f_upper(timestamp)
 spline_lower_env = f_lower(timestamp)
 
 #================================================================
+import pandas as pd
+from scipy.signal import butter, sosfiltfilt
+
+ssh_obs = np.asarray(msl_obs)
+time_obs = np.asarray(time_obs)
+timestamp = time_obs
+
+# -------------------------------------------------------------
+# 1. Define Filter Parameters
+# -------------------------------------------------------------
+# Example: Hourly sampled data (dt = 1 hour -> fs = 24 cycles/day)
+# Cutoff: Remove fluctuations shorter than 33 hours (tides & inertial motions)
+sampling_interval_hours = 1.0
+cutoff_period_hours = 33.0
+
+fs = 1.0 / sampling_interval_hours # Sampling frequency (1/hour)
+f_cutoff = 1.0 / cutoff_period_hours # Cutoff frequency (1/hour)
+nyquist = 0.5 * fs                   # Nyquist frequency
+
+# -------------------------------------------------------------
+# 2. Design Butterworth Filter
+# -------------------------------------------------------------
+# Using second-order sections ('sos') for numerical stability
+order = 4
+sos = butter(order, f_cutoff / nyquist, btype='low', output='sos')
+
+# -------------------------------------------------------------
+# 3. Apply Zero-Phase Filtering
+# -------------------------------------------------------------
+# Example SSH data (replace with your actual array or pandas Series)
+# Note: Handle or linearly interpolate NaNs before filtering,
+# as missing values will propagate through convolution/IIR filters.
+def lowpass_ssh(ssh_series, sos):
+    valid_data = pd.Series(ssh_series).interpolate(method='linear')
+    ssh_lowpass = sosfiltfilt(sos, valid_data)
+    return ssh_lowpass
+
+ssh_lowpass = lowpass_ssh(ssh_obs, sos)
+
+#================================================================
 plt.figure(figsize=(10,5))
-plt.plot(time_obs,ssh_obs,'.-',label='Tidal Gauge')
-plt.plot(time_obs,spline_upper_env,'.-',label='Upper Envelope')
+plt.plot(time_obs,ssh_obs,'o-',color='dodgerblue',markeredgecolor='k',label='Tidal Gauge')
+#plt.plot(time_obs,spline_upper_env,'.-',label='Upper Envelope')
+plt.plot(time_obs,ssh_lowpass,'.-',color='steelblue',label='Lowpass')
 plt.legend()
 plt.title(name_station + ', lon = ' + str(lon_station) + ', lat = ' + str(lat_station))
 plt.ylabel('Water Level (m) (with respect to MSL)')
 
+start_date = datetime(2023, 1, 10)
+end_date = datetime(2023, 1, 15)
+plt.xlim(start_date, end_date)
+
+plt.ylim([-1.5,1.5])
+
 #================================================================
 plt.figure(figsize=(10,5))
 for ex,exp in enumerate(experiments):
-    plt.plot(target_time,target_ssh[ex,:],'o-',markeredgecolor='k',label=exp)
+    plt.plot(target_time,target_ssh[ex,:],'o-',color='orange',markeredgecolor='k',label=exp)
+#plt.plot(time_obs,ssh_lowpass,'o-',color='dodgerblue',markeredgecolor='k',label='Lowpass')
 plt.ylabel('SSH (m)')
 plt.title(name_station + ', lon = ' + str(lon_station) + ', lat = ' + str(lat_station))
 plt.legend()
 plt.grid(True)
 
+start_date = datetime(2023, 1, 10)
+end_date = datetime(2023, 1, 15)
+plt.xlim(start_date, end_date)
+#plt.ylim([0.2,0.8])
+
 #================================================================
 fig, ax1 = plt.subplots(figsize=(10, 5))
 
 # Plot 1st line on the primary y-axis (left)
-color1 = 'tab:orange'
+color1 = 'dodgerblue'
 ax1.set_xlabel('')
-ax1.set_ylabel('Water Level (m) (with respect to MSL)', color=color1)
-line1 = ax1.plot(time_obs,spline_upper_env,color=color1, linewidth=2, label='Upper Envelope')
+ax1.set_ylabel('Water Level (with respect to MSL) Lowpass (m)', color=color1)
+#line1 = ax1.plot(time_obs,spline_upper_env,color=color1, linewidth=2, label='Upper Envelope')
+line1 = ax1.plot(time_obs,ssh_lowpass,'-o',color=color1,markeredgecolor='k', label='Lowpass Obs.')
 ax1.tick_params(axis='y', labelcolor=color1)
-#ax1.set_ylim([0.8,1.4])
+ax1.set_ylim([0.43,0.72])
 
 # Create twin y-axis on the right
 ax2 = ax1.twinx()  
 
 # Plot 2nd line on the secondary y-axis (right)
-color2 = 'tab:purple'
+color2 = 'orange'
 ax2.set_ylabel('SSH (m)', color=color2)
 for ex,exp in enumerate(experiments):
-    line2 = ax2.plot(target_time,target_ssh[ex,:],color=color2, linewidth=2, linestyle='-.',label=exp)
+    line2 = ax2.plot(target_time,target_ssh[ex,:],'o-',color=color2,markeredgecolor='k',label=exp)
 ax2.tick_params(axis='y', labelcolor=color2)
 #ax2.set_ylim([0.8,1.4])
 
@@ -241,8 +295,8 @@ plt.title(name_station + ', lon = ' + str(lon_station) + ', lat = ' + str(lat_st
 plt.grid(True, alpha=0.3)
 plt.show()
 
-start_date = datetime(2023, 1, 9)
-end_date = datetime(2023, 1, 17)
+start_date = datetime(2023, 1, 10)
+end_date = datetime(2023, 1, 15)
 ax2.set_xlim(start_date, end_date)
 
 #================================================================
