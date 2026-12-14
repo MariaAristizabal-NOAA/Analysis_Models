@@ -39,13 +39,15 @@ fname = conf['ymdh']+'.'+conf['stormModel'].lower()+'.mom6.'+conf['fhhh']+'.nc'
 ncfile = os.path.join(conf['COMarafs']+conf['ymdh']+'/00E/', fname)
 nc = xr.open_dataset(ncfile)
 
-var = np.asarray(nc['MLD_0125'][0,:,:])
+#var = np.asarray(nc['MLD_0125'][0,:,:])
+var = np.asarray(nc['MLD_EN1'][0,:,:])
 lon_ocn = np.asarray(nc.geolon)
 lat_ocn = np.asarray(nc.geolat)
 
 #================================================================
 # Read FV3 files
-fname = conf['stormModel'].lower()+'.'+conf['ymdh']+'.'+conf['fhhh']+'.grb2'
+#fname = conf['stormModel'].lower()+'.'+conf['ymdh']+'.'+conf['fhhh']+'.grb2'
+fname = conf['ymdh']+'.'+conf['stormModel'].lower()+'.parent.atm.'+conf['fhhh']+'.grb2'
 grib2file = os.path.join(conf['COMarafs']+conf['ymdh']+'/00E/', fname)
 print(f'grib2file: {grib2file}')
 grb = grib2io.open(grib2file,mode='r')
@@ -106,7 +108,8 @@ gl.ylabel_style = {'size': 8, 'color': 'black'}
 
 ax.set_extent([xlim[0]+lon_offset, xlim[1]+lon_offset, ylim[0], ylim[1]], crs=transform)
 
-title = 'Mixed Layer Depth (MLD_0125) ($m$) \n' + conf['initTime'].strftime('Init: %Y%m%d%HZ ')+conf['fhhh'].upper()+conf['validTime'].strftime(' Valid: %Y%m%d%HZ')
+#title = 'Mixed Layer Depth (MLD_0125) ($m$) \n' + conf['initTime'].strftime('Init: %Y%m%d%HZ ')+conf['fhhh'].upper()+conf['validTime'].strftime(' Valid: %Y%m%d%HZ')
+title = 'Mixed Layer Depth (MLD_EN1) ($m$) \n' + conf['initTime'].strftime('Init: %Y%m%d%HZ ')+conf['fhhh'].upper()+conf['validTime'].strftime(' Valid: %Y%m%d%HZ')
 ax.set_title(title, loc='center')
 
 #pngFile = conf['stormID'].upper()+'.'+conf['ymdh']+'.'+conf['stormModel']+'.ocean.'+var_name+'.'+conf['fhhh'].lower()+'.png'
